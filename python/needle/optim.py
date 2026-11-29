@@ -28,7 +28,8 @@ class SGD(Optimizer):
         for parameter in self.params:
             if parameter.grad is None:
                 continue
-            gradient = parameter.grad.data + self.weight_decay * parameter.data
+            gradient = ndl.Tensor(parameter.grad.numpy().astype(parameter.dtype),
+                                  dtype=parameter.dtype, requires_grad=False) + self.weight_decay * parameter.data
             velocity = self.momentum * self.u.get(parameter, 0) + (1 - self.momentum) * gradient
             self.u[parameter] = velocity.detach()
             parameter.data = parameter.data - self.lr * self.u[parameter]
@@ -71,7 +72,8 @@ class Adam(Optimizer):
         for parameter in self.params:
             if parameter.grad is None:
                 continue
-            gradient = parameter.grad.data + self.weight_decay * parameter.data
+            gradient = ndl.Tensor(parameter.grad.numpy().astype(parameter.dtype),
+                                  dtype=parameter.dtype, requires_grad=False) + self.weight_decay * parameter.data
             self.m[parameter] = (self.beta1 * self.m.get(parameter, 0)
                                  + (1 - self.beta1) * gradient).detach()
             self.v[parameter] = (self.beta2 * self.v.get(parameter, 0)
