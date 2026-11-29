@@ -1,0 +1,111 @@
+{
+  "configuration": {
+    "batchSize": 100,
+    "epochs": 10,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weightDecay": 0.001,
+    "hiddenDim": 100,
+    "blocks": 3,
+    "dropout": 0.1
+  },
+  "samples": {
+    "train": [
+      60000,
+      28,
+      28,
+      1
+    ],
+    "t10k": [
+      10000,
+      28,
+      28,
+      1
+    ]
+  },
+  "epochs": [
+    {
+      "epoch": 0.0,
+      "train_error": 0.121367,
+      "train_loss": 0.397216,
+      "test_error": 0.0459,
+      "test_loss": 0.149665
+    },
+    {
+      "epoch": 1.0,
+      "train_error": 0.0476,
+      "train_loss": 0.156651,
+      "test_error": 0.0377,
+      "test_loss": 0.117672
+    },
+    {
+      "epoch": 2.0,
+      "train_error": 0.032717,
+      "train_loss": 0.109133,
+      "test_error": 0.0343,
+      "test_loss": 0.107762
+    },
+    {
+      "epoch": 3.0,
+      "train_error": 0.025567,
+      "train_loss": 0.08515,
+      "test_error": 0.0303,
+      "test_loss": 0.098067
+    },
+    {
+      "epoch": 4.0,
+      "train_error": 0.022033,
+      "train_loss": 0.070801,
+      "test_error": 0.0359,
+      "test_loss": 0.114964
+    },
+    {
+      "epoch": 5.0,
+      "train_error": 0.0189,
+      "train_loss": 0.062485,
+      "test_error": 0.0321,
+      "test_loss": 0.105996
+    },
+    {
+      "epoch": 6.0,
+      "train_error": 0.017067,
+      "train_loss": 0.056701,
+      "test_error": 0.0343,
+      "test_loss": 0.110098
+    },
+    {
+      "epoch": 7.0,
+      "train_error": 0.016167,
+      "train_loss": 0.052673,
+      "test_error": 0.0296,
+      "test_loss": 0.098651
+    },
+    {
+      "epoch": 8.0,
+      "train_error": 0.014867,
+      "train_loss": 0.0491,
+      "test_error": 0.0272,
+      "test_loss": 0.092624
+    },
+    {
+      "epoch": 9.0,
+      "train_error": 0.014667,
+      "train_loss": 0.048122,
+      "test_error": 0.0277,
+      "test_loss": 0.0893
+    }
+  ],
+  "final": {
+    "trainError": 0.014666666666666666,
+    "trainLoss": 0.04812192342082659,
+    "testError": 0.0277,
+    "testLoss": 0.08930049362182617
+  },
+  "privateGraderSubmitted": false,
+  "dataSha256": {
+    "t10k-images-idx3-ubyte.gz": "8be8d0bbf1280248939ffa7126e45f0af5476d9b7e23398415c58ac9976591df",
+    "t10k-labels-idx1-ubyte.gz": "dea1acd74f516a7fe5404d4f2afa815fd3da07dceb42585f6a240c3a81bf1b85",
+    "train-images-idx3-ubyte.gz": "98b0ce07d1fe42f39b6a61a1a510779a7ecd2aba907e0ab9a4e431882a941b07",
+    "train-labels-idx1-ubyte.gz": "ca44db0e0f1005aedc21eb1db26a59188434444bea20b9f7f18e5900e273def9"
+  }
+}
