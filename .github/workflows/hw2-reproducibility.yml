@@ -1,0 +1,61 @@
+name: CMU DLSys HW2 reproducibility
+on:
+  push:
+    branches: [edidada/hw2]
+    paths: [.github/workflows/hw2-reproducibility.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hw2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONPATH: python:apps
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify fixed central snapshot
+        run: |
+          echo '239e50ff5802775a433ad92249ec85cf268807f594f65d0fe158db18153cc021  ci/verification.tar.gz' | sha256sum -c -
+          mkdir .verification
+          tar -xzf ci/verification.tar.gz -C .verification
+      - name: Install pinned dependencies
+        run: >-
+          python -m pip install numpy==1.26.4 scipy==1.14.1 pytest==8.3.5
+          git+https://github.com/dlsyscourse/mugrade.git@717e300a5c2ddc0c729746946f8dc9f0d1c0ecea
+      - name: Record numerical environment
+        run: |
+          mkdir -p results
+          uname -a > results/environment.log
+          lscpu >> results/environment.log
+          python -m pip freeze >> results/environment.log
+          python -c 'import numpy as np; np.show_config()' >> results/environment.log
+          git rev-parse HEAD > results/commit.txt
+      - name: Two fresh-process complete ten-epoch reproductions
+        run: |
+          set -o pipefail
+          for trial in 1 2; do
+            python .verification/verify_dlsys_hw2.py --root . --output "results/repro-$trial" | tee "results/repro-$trial.log"
+          done
+      - name: Compare complete epoch histories and data hashes
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          results = [json.loads(Path(f"results/repro-{i}/results.json").read_text()) for i in (1, 2)]
+          comparison = {key: results[0][key] == results[1][key] for key in ("configuration", "samples", "epochs", "final", "dataSha256")}
+          Path("results/comparison.json").write_text(json.dumps(comparison, indent=2))
+          print(json.dumps(comparison, indent=2))
+          assert all(comparison.values()), "Same-runner fresh-process training differs; inspect preserved histories and environment"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dlsys-hw2-reproducibility
+          path: results/
